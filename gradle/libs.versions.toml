@@ -1,0 +1,57 @@
+[versions]
+kotlin = "2.3.20"
+ktor = "3.4.0"
+koin = "4.2.0"
+logback = "1.5.21"
+exposed = "0.58.0"
+h2 = "2.4.240"
+jedis = "5.1.0"
+hikari = "5.1.0"
+slf4j = "2.0.17"
+postgresql = "42.7.10"
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+[libraries]
+
+# ---------------- KTOR ----------------
+ktor-core = { module = "io.ktor:ktor-server-core-jvm", version.ref = "ktor" }
+ktor-netty = { module = "io.ktor:ktor-server-netty-jvm", version.ref = "ktor" }
+ktor-call-logging = { module = "io.ktor:ktor-server-call-logging-jvm", version.ref = "ktor" }
+ktor-config-yaml = { module = "io.ktor:ktor-server-config-yaml-jvm", version.ref = "ktor" }
+ktor-content-negotiation = { module = "io.ktor:ktor-server-content-negotiation-jvm", version.ref = "ktor" }
+ktor-websockets = { module = "io.ktor:ktor-server-websockets-jvm", version.ref = "ktor" }
+ktor-auth = { module = "io.ktor:ktor-server-auth-jvm", version.ref = "ktor" }
+ktor-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt-jvm", version.ref = "ktor" }
+ktor-serialization-json = { module = "io.ktor:ktor-serialization-kotlinx-json-jvm", version.ref = "ktor" }
+
+ktor-swagger = { module = "io.ktor:ktor-server-swagger-jvm", version.ref = "ktor" }
+ktor-openapi = { module = "io.ktor:ktor-server-routing-openapi-jvm", version.ref = "ktor" }
+
+ktor-test = { module = "io.ktor:ktor-server-test-host-jvm", version.ref = "ktor" }
+
+# ---------------- KOIN ----------------
+koin-ktor = { module = "io.insert-koin:koin-ktor", version.ref = "koin" }
+koin-logger-slf4j = { module = "io.insert-koin:koin-logger-slf4j", version.ref = "koin" }
+
+# ---------------- LOGGING ----------------
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+
+# ---------------- DATABASE ----------------
+exposed-core = { module = "org.jetbrains.exposed:exposed-core", version.ref = "exposed" }
+exposed-dao = { module = "org.jetbrains.exposed:exposed-dao", version.ref = "exposed" }
+exposed-jdbc = { module = "org.jetbrains.exposed:exposed-jdbc", version.ref = "exposed" }
+exposed-java-time = { module = "org.jetbrains.exposed:exposed-java-time", version.ref = "exposed" }
+
+h2 = { module = "com.h2database:h2", version.ref = "h2" }
+postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+
+hikari = { module = "com.zaxxer:HikariCP", version.ref = "hikari" }
+
+# ---------------- REDIS ----------------
+jedis = { module = "redis.clients:jedis", version.ref = "jedis" }
+
+# ---------------- OPTIONAL ----------------
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }

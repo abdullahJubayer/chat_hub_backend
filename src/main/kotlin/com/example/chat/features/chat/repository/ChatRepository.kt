@@ -1,0 +1,105 @@
+package com.example.chat.features.chat.repository
+
+import com.example.chat.common.models.*
+import kotlinx.coroutines.Dispatchers
+import org.jetbrains.exposed.sql.*
+import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
+import java.time.LocalDateTime
+import java.util.UUID
+
+class ChatRepository {
+    suspend fun <T> dbQuery(block: suspend () -> T): T =
+        newSuspendedTransaction(Dispatchers.IO) { block() }
+
+    suspend fun createChat(type: String, userIds: List<UUID>): UUID = dbQuery {
+        val chatId = Chats.insertAndGetId {
+            it[Chats.type] = type
+        }.value
+
+        ChatMembers.batchInsert(userIds) { userId ->
+            this[ChatMembers.chat] = chatId
+            this[ChatMembers.user] = userId
+        }
+        chatId
+    }
+
+    suspend fun getChatsForUser(userId: UUID): List<ChatDto> = dbQuery {
+        (Chats innerJoin ChatMembers)
+            .selectAll().where { ChatMembers.user eq userId }
+            .map {
+                ChatDto(
+                    id = it[Chats.id].value.toString(),
+                    type = it[Chats.type]
+                )
+            }
+    }
+
+    suspend fun saveMessage(
+        chatId: UUID,
+        senderId: UUID,
+        content: String,
+        type: String
+    ): MessageDto = dbQuery {
+        val messageId = Messages.insertAndGetId {
+            it[Messages.chat] = chatId
+            it[Messages.sender] = senderId
+            it[Messages.content] = content
+            it[Messages.type] = type
+            it[Messages.status] = "SENT"
+            it[Messages.createdAt] = LocalDateTime.now()
+        }.value
+
+        val row = Messages.selectAll().where { Messages.id eq messageId }.single()
+        MessageDto(
+            id = row[Messages.id].value.toString(),
+            chatId = row[Messages.chat].value.toString(),
+            senderId = row[Messages.sender].value.toString(),
+            content = row[Messages.content],
+            type = row[Messages.type],
+            status = row[Messages.status],
+            createdAt = row[Messages.createdAt].toString()
+        )
+    }
+
+    suspend fun updateMessageStatus(messageId: UUID, newStatus: String): Unit = dbQuery {
+        Messages.update({ Messages.id eq messageId }) {
+            it[Messages.status] = newStatus
+        }
+    }
+
+    suspend fun getMessagesForChat(chatId: UUID): List<MessageDto> = dbQuery {
+        Messages.selectAll().where { Messages.chat eq chatId }
+            .orderBy(Messages.createdAt to SortOrder.ASC)
+            .map {
+                MessageDto(
+                    id = it[Messages.id].value.toString(),
+                    chatId = it[Messages.chat].value.toString(),
+                    senderId = it[Messages.sender].value.toString(),
+                    content = it[Messages.content],
+                    type = it[Messages.type],
+                    status = it[Messages.status],
+                    createdAt = it[Messages.createdAt].toString()
+                )
+            }
+    }
+
+    suspend fun getChatMembers(chatId: UUID): List<UUID> = dbQuery {
+        ChatMembers.selectAll().where { ChatMembers.chat eq chatId }
+            .map { it[ChatMembers.user].value }
+    }
+
+    // Record per-user read receipt; safe for both 1:1 and group chats
+    suspend fun markMessageSeen(messageId: UUID, userId: UUID): Unit = dbQuery {
+        MessageReads.insertIgnore {
+            it[MessageReads.message] = messageId
+            it[MessageReads.user] = userId
+            it[MessageReads.seenAt] = LocalDateTime.now()
+        }
+    }
+
+    // Optional helper to fetch who read a message
+    suspend fun getMessageReaders(messageId: UUID): List<UUID> = dbQuery {
+        MessageReads.selectAll().where { MessageReads.message eq messageId }
+            .map { it[MessageReads.user].value }
+    }
+}
