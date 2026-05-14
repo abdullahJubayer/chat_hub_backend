@@ -34,6 +34,9 @@ dependencies {
     // Swagger / OpenAPI (optional)
     implementation(ktorLibs.server.swagger)
     implementation(ktorLibs.server.routingOpenapi)
+    // Jackson: convert YAML -> JSON so we can expose /v2/api-docs (JSON)
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.15.4")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.15.4")
 
     // ---------------- LOGGING (FIXED) ----------------
     implementation("ch.qos.logback:logback-classic:1.5.21")

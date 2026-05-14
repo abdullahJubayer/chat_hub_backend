@@ -1,10 +1,12 @@
 package com.example.chat.features.auth.repository
 
 import com.example.chat.features.auth.exception.NotFoundException
+import com.example.chat.features.auth.exception.ConflictException
 import com.example.chat.features.auth.model.AuthUserRecord
 import com.example.chat.features.auth.utils.normalizeEmail
 import com.example.chat.common.models.Users
 import kotlinx.coroutines.Dispatchers
+import org.jetbrains.exposed.exceptions.ExposedSQLException
 import org.jetbrains.exposed.sql.ResultRow
 import org.jetbrains.exposed.sql.insertAndGetId
 import org.jetbrains.exposed.sql.selectAll
@@ -36,21 +38,33 @@ class AuthRepository {
         updatedAt = row[Users.updatedAt]
     )
 
+    private fun ExposedSQLException.isUsersEmailUniqueViolation(): Boolean {
+        val details = (message ?: "").lowercase()
+        return sqlState == "23505" && (details.contains("users_email") || details.contains("email"))
+    }
+
     suspend fun createUser(
         email: String,
         passwordHash: String,
         fullName: String
     ): AuthUserRecord = dbQuery {
         val now = LocalDateTime.now()
-        val userId = Users.insertAndGetId {
-            it[Users.email] = normalizeEmail(email)
-            it[Users.passwordHash] = passwordHash
-            it[Users.fullName] = fullName.trim()
-            it[Users.isEmailVerified] = false
-            it[Users.tokenVersion] = 0
-            it[Users.createdAt] = now
-            it[Users.updatedAt] = now
-        }.value
+        val userId = try {
+            Users.insertAndGetId {
+                it[Users.email] = normalizeEmail(email)
+                it[Users.passwordHash] = passwordHash
+                it[Users.fullName] = fullName.trim()
+                it[Users.isEmailVerified] = false
+                it[Users.tokenVersion] = 0
+                it[Users.createdAt] = now
+                it[Users.updatedAt] = now
+            }.value
+        } catch (e: ExposedSQLException) {
+            if (e.isUsersEmailUniqueViolation()) {
+                throw ConflictException("An account with this email already exists")
+            }
+            throw e
+        }
         findByIdInCurrentTransaction(userId) ?: throw IllegalStateException("User was created but could not be loaded")
     }
 

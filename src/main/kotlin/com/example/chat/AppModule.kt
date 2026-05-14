@@ -24,6 +24,9 @@ import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.plugins.swagger.*
 import io.ktor.server.response.respondText
+import com.fasterxml.jackson.databind.ObjectMapper
+import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
+import io.ktor.http.ContentType
 import io.ktor.server.websocket.*
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
@@ -72,6 +75,13 @@ fun Application.module() {
                 status = cause.statusCode
             )
         }
+        exception<IllegalArgumentException> { call, cause ->
+            call.respondText(
+                text = apiJson.encodeToString(ErrorResponse.serializer(), ErrorResponse(message = cause.message ?: "Bad request")),
+                contentType = ContentType.Application.Json,
+                status = HttpStatusCode.BadRequest
+            )
+        }
         exception<Throwable> { call, cause ->
             call.respondText(
                 text = apiJson.encodeToString(ErrorResponse.serializer(), ErrorResponse(message = "Internal server error")),
@@ -98,6 +108,26 @@ fun Application.module() {
     routing {
         get("/") {
             call.respondText("OK")
+        }
+        get("/v1/api-docs") {
+            try {
+                val input = javaClass.classLoader.getResourceAsStream("documentation.yaml")
+                    ?: throw IllegalStateException("documentation.yaml resource not found")
+                val yamlText = input.bufferedReader().use { it.readText() }
+
+                // Parse YAML and write as JSON
+                val yamlMapper = ObjectMapper(YAMLFactory())
+                val tree = yamlMapper.readTree(yamlText)
+                val jsonMapper = ObjectMapper()
+                val json = jsonMapper.writeValueAsString(tree)
+
+                call.respondText(json, ContentType.Application.Json)
+            } catch (e: Exception) {
+                // Fallback: serve raw YAML with YAML content type if conversion fails
+                val raw = javaClass.classLoader.getResource("documentation.yaml")?.readText()
+                    ?: ""
+                call.respondText(raw, ContentType.parse("application/x-yaml"))
+            }
         }
 
         swaggerUI(path = "swagger", swaggerFile = "documentation.yaml")
