@@ -18,6 +18,11 @@ class ChatService(
                 val payload = json.decodeFromString<SendMessagePayload>(event.payload)
                 val chatId = UUID.fromString(payload.chatId)
                 
+                // Ensure chat exists
+                if (!chatRepository.chatExists(chatId)) {
+                    return
+                }
+
                 // Save to DB
                 val savedMessage = chatRepository.saveMessage(
                     chatId = chatId,

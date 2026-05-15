@@ -34,6 +34,10 @@ class ChatRepository {
             }
     }
 
+    suspend fun chatExists(chatId: UUID): Boolean = dbQuery {
+        Chats.selectAll().where { Chats.id eq chatId }.empty().not()
+    }
+
     suspend fun saveMessage(
         chatId: UUID,
         senderId: UUID,

@@ -4,15 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation">
-      <change afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/dto/ChatDtos.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/repository/AuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/repository/AuthRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/documentation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/documentation.yaml" afterDir="false" />
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add authentication routes and chat creation endpoint; implement user retrieval and validation">
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -59,23 +53,23 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dev.executor&quot;: &quot;Debug&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Gradle.Download Sources.executor": "Run",
+    "Gradle.dev.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="dev" type="GradleRunConfiguration" factoryName="Gradle">
       <ExternalSystemSettings>
@@ -146,6 +140,7 @@
       <workItem from="1778683676619" duration="6671000" />
       <workItem from="1778781463724" duration="4811000" />
       <workItem from="1778827367866" duration="5340000" />
+      <workItem from="1778838197886" duration="795000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -163,7 +158,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778782141077</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="add authentication routes and chat creation endpoint; implement user retrieval and validation">
+      <option name="closed" value="true" />
+      <created>1778838254225</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1778838254225</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -172,7 +175,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module" />
     <MESSAGE value="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation" />
-    <option name="LAST_COMMIT_MESSAGE" value="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation" />
+    <MESSAGE value="add authentication routes and chat creation endpoint; implement user retrieval and validation" />
+    <option name="LAST_COMMIT_MESSAGE" value="add authentication routes and chat creation endpoint; implement user retrieval and validation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
