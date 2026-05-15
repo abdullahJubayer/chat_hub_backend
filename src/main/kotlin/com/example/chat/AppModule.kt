@@ -133,11 +133,12 @@ fun Application.module() {
         swaggerUI(path = "swagger", swaggerFile = "documentation.yaml")
     }
 
+    val authRepository = org.koin.java.KoinJavaComponent.getKoin().get<AuthRepository>()
     val chatRepository = org.koin.java.KoinJavaComponent.getKoin().get<ChatRepository>()
     val webSocketHandler = org.koin.java.KoinJavaComponent.getKoin().get<WebSocketHandler>()
     val authService = org.koin.java.KoinJavaComponent.getKoin().get<com.example.chat.features.auth.service.AuthService>()
 
     authRoutes(authService)
-    chatRoutes(chatRepository)
+    chatRoutes(authRepository, chatRepository)
     webSocketRoutes(webSocketHandler)
 }

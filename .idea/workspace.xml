@@ -4,12 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation">
+      <change afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/dto/ChatDtos.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle.kts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/repository/AuthRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/repository/AuthRepository.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/documentation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/documentation.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +25,7 @@
     </persistenceIdMap>
   </component>
   <component name="CopilotUserSelectedChatMode">
-    <option name="chatModeId" value="Agent" />
+    <option name="chatModeId" value="Ask" />
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
@@ -59,7 +62,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dev.executor&quot;: &quot;Run&quot;,
+    &quot;Gradle.dev.executor&quot;: &quot;Debug&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
@@ -141,6 +144,8 @@
       <workItem from="1778513950365" duration="1057000" />
       <workItem from="1778515012335" duration="5894000" />
       <workItem from="1778683676619" duration="6671000" />
+      <workItem from="1778781463724" duration="4811000" />
+      <workItem from="1778827367866" duration="5340000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -150,7 +155,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778492898944</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation">
+      <option name="closed" value="true" />
+      <created>1778782141077</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1778782141077</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -158,45 +171,33 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module" />
-    <option name="LAST_COMMIT_MESSAGE" value="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module" />
+    <MESSAGE value="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation" />
+    <option name="LAST_COMMIT_MESSAGE" value="add API endpoint to serve documentation as JSON or YAML; handle email uniqueness in user creation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt</url>
           <line>22</line>
           <option name="timeStamp" value="2" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
-          <line>132</line>
-          <option name="timeStamp" value="3" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
-          <line>108</line>
-          <properties>
-            <option name="lambda-ordinal" value="-1" />
-          </properties>
-          <option name="timeStamp" value="4" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
           <line>109</line>
           <option name="timeStamp" value="5" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt</url>
           <line>24</line>
           <option name="timeStamp" value="6" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>36</line>
           <option name="timeStamp" value="7" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>41</line>
           <properties>
@@ -204,25 +205,60 @@
           </properties>
           <option name="timeStamp" value="8" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>58</line>
           <option name="timeStamp" value="9" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>39</line>
           <option name="timeStamp" value="10" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>45</line>
           <option name="timeStamp" value="11" />
         </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
+        <line-breakpoint type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/service/AuthService.kt</url>
           <line>42</line>
           <option name="timeStamp" value="14" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
+          <line>78</line>
+          <option name="timeStamp" value="15" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt</url>
+          <line>26</line>
+          <option name="timeStamp" value="16" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt</url>
+          <line>27</line>
+          <option name="timeStamp" value="17" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt</url>
+          <line>61</line>
+          <option name="timeStamp" value="20" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/controller/AuthRoutes.kt</url>
+          <line>80</line>
+          <option name="timeStamp" value="21" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
+          <line>85</line>
+          <option name="timeStamp" value="23" />
+        </line-breakpoint>
+        <line-breakpoint type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt</url>
+          <line>71</line>
+          <option name="timeStamp" value="24" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>

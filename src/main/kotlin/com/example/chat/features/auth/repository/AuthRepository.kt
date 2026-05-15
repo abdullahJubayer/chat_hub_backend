@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import org.jetbrains.exposed.exceptions.ExposedSQLException
 import org.jetbrains.exposed.sql.ResultRow
 import org.jetbrains.exposed.sql.insertAndGetId
+import org.jetbrains.exposed.sql.select
 import org.jetbrains.exposed.sql.selectAll
 import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
 import org.jetbrains.exposed.sql.transactions.transaction
@@ -127,5 +128,20 @@ class AuthRepository {
         if (updated == 0) throw NotFoundException("User not found")
         findByIdInCurrentTransaction(userId) ?: throw NotFoundException("User not found")
     }
+
+    suspend fun getAll(): List<AuthUserRecord> = dbQuery {
+        Users.selectAll()
+            .map(::rowToRecord)
+    }
+
+    suspend fun allUsersExist(userIds: List<UUID>): Boolean = dbQuery {
+        val unique = userIds.distinct()
+
+        Users
+            .selectAll()
+            .where { Users.id inList unique }
+            .count() == unique.size.toLong()
+    }
+
 }
 

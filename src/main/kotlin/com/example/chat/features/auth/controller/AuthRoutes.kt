@@ -83,6 +83,11 @@ fun Application.authRoutes(authService: AuthService) {
                 val user = authService.me(userId)
                 call.respond(HttpStatusCode.OK, ApiResponse.success("Current user loaded.", user))
             }
+
+            get("/auth/users") {
+                val users = authService.getAllUsers()
+                call.respond(HttpStatusCode.OK, ApiResponse.success("All users retrieved.", users))
+            }
         }
     }
 }

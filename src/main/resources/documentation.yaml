@@ -22,7 +22,7 @@ paths:
                   value: "OK"
   /auth/register:
     post:
-      tags: ["Authentication"]
+      tags: [ "Authentication" ]
       summary: "Register a User"
       requestBody:
         required: true
@@ -37,7 +37,7 @@ paths:
           description: "Registration success (Email required)"
   /auth/login:
     post:
-      tags: ["Authentication"]
+      tags: [ "Authentication" ]
       summary: "User Login"
       requestBody:
         required: true
@@ -50,7 +50,7 @@ paths:
           description: "Logged in successfully"
   /auth/refresh:
     post:
-      tags: ["Authentication"]
+      tags: [ "Authentication" ]
       summary: "Refresh Token"
       requestBody:
         required: true
@@ -63,28 +63,55 @@ paths:
           description: "Token refreshed"
   /auth/me:
     get:
-      tags: ["Authentication"]
+      tags: [ "Authentication" ]
       summary: "Current User Profile"
       security:
-        - BearerAuth: []
+        - BearerAuth: [ ]
       responses:
         "200":
           description: "User details"
-  /chats:
+  /auth/users:
     get:
-      tags: ["Chat"]
+      tags: [ "Authentication" ]
+      summary: "Get All Users"
+      security:
+        - BearerAuth: [ ]
+      responses:
+        "200":
+          description: "List of all users"
+  /chats:
+    post:
+      tags: [ "Chat" ]
+      summary: "Create a Chat"
+      security:
+        - BearerAuth: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateChatRequest'
+      responses:
+        "201":
+          description: "Chat created successfully"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateChatApiResponse'
+    get:
+      tags: [ "Chat" ]
       summary: "List User Chats"
       security:
-        - BearerAuth: []
+        - BearerAuth: [ ]
       responses:
         "200":
           description: "List of chats"
   /messages/{chatId}:
     get:
-      tags: ["Chat"]
+      tags: [ "Chat" ]
       summary: "Get Messages in a Chat"
       security:
-        - BearerAuth: []
+        - BearerAuth: [ ]
       parameters:
         - name: chatId
           in: path
@@ -97,11 +124,11 @@ paths:
           description: "List of messages"
   /ws:
     get:
-      tags: ["Chat"]
+      tags: [ "Chat" ]
       summary: "WebSocket Connection (Real-time)"
       description: "Establish a real-time messaging connection."
       security:
-        - BearerAuth: []
+        - BearerAuth: [ ]
       responses:
         "101":
           description: "Switching Protocols (Upgrade to WS)"
@@ -115,19 +142,58 @@ components:
   schemas:
     RegisterRequest:
       type: object
-      required: [email, fullName, password]
+      required: [ email, fullName, password ]
       properties:
         email: { type: string, format: email }
         fullName: { type: string }
         password: { type: string }
     LoginRequest:
       type: object
-      required: [email, password]
+      required: [ email, password ]
       properties:
         email: { type: string, format: email }
         password: { type: string }
     RefreshTokenRequest:
       type: object
-      required: [refreshToken]
+      required: [ refreshToken ]
       properties:
         refreshToken: { type: string }
+    CreateChatRequest:
+      type: object
+      required: [ type, memberIds ]
+      properties:
+        type:
+          type: string
+          example: "PRIVATE"
+        memberIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+    ChatDto:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          type: string
+    CreateChatResponse:
+      type: object
+      properties:
+        chat:
+          $ref: '#/components/schemas/ChatDto'
+        memberIds:
+          type: array
+          items:
+            type: string
+            format: uuid
+    CreateChatApiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/CreateChatResponse'

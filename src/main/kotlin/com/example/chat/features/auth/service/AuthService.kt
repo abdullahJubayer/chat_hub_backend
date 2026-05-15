@@ -142,5 +142,9 @@ class AuthService(
         val user = authRepository.findById(userId) ?: throw NotFoundException("User not found")
         return user.toDto()
     }
+
+    suspend fun getAllUsers(): List<UserDto> {
+        return authRepository.getAll().map { it.toDto() }
+    }
 }
 
