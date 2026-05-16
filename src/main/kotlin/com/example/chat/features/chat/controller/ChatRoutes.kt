@@ -1,10 +1,10 @@
 package com.example.chat.features.chat.controller
 
-import com.example.chat.common.models.ChatDto
 import com.example.chat.features.auth.exception.UnauthorizedException
 import com.example.chat.features.auth.repository.AuthRepository
 import com.example.chat.features.auth.utils.ApiResponse
 import com.example.chat.features.chat.repository.ChatRepository
+import com.example.chat.features.chat.service.ChatService
 import com.example.chat.features.chat.dto.CreateChatRequest
 import com.example.chat.features.chat.dto.CreateChatResponse
 import io.ktor.http.*
@@ -18,7 +18,8 @@ import java.util.UUID
 
 fun Application.chatRoutes(
     authRepository: AuthRepository,
-    chatRepository: ChatRepository
+    chatRepository: ChatRepository,
+    chatService: ChatService
 ) {
     routing {
 
@@ -49,9 +50,9 @@ fun Application.chatRoutes(
                     throw IllegalArgumentException("One or more memberIds are invalid")
                 }
 
-                val chatId = chatRepository.createChat(chatType, participantIds)
+                val chatDto = chatService.createOrGetChat(chatType, participantIds)
                 val response = CreateChatResponse(
-                    chat = ChatDto(id = chatId.toString(), type = chatType),
+                    chat = chatDto,
                     memberIds = participantIds.map { it.toString() }
                 )
 
@@ -67,21 +68,27 @@ fun Application.chatRoutes(
                 )
 
                 val chats = chatRepository.getChatsForUser(userId)
-                call.respond(chats)
+                call.respond(HttpStatusCode.OK, ApiResponse.success("Chats loaded successfully.", chats))
             }
 
             get("/messages/{chatId}") {
-                val chatIdStr = call.parameters["chatId"] ?: return@get call.respond(HttpStatusCode.BadRequest)
-                val chatId = try { UUID.fromString(chatIdStr) } catch (e: Exception) { return@get call.respond(HttpStatusCode.BadRequest) }
+                val chatId = call.parameters["chatId"]
+                    ?: return@get call.respond(
+                        HttpStatusCode.BadRequest,
+                        ApiResponse.failed("Bad request", "chatId is required")
+                    )
 
                 val messages = chatRepository.getMessagesForChat(chatId)
-                call.respond(messages)
+                call.respond(HttpStatusCode.OK, ApiResponse.success("Messages loaded successfully.", messages))
             }
 
             post("/upload") {
                 // Dummy upload implementation
                 // Would handle multipart form data and return a URL
-                call.respond(mapOf("url" to "https://example.com/media/dummy.jpg"))
+                call.respond(
+                    HttpStatusCode.OK,
+                    ApiResponse.success("Upload completed successfully.", mapOf("url" to "https://example.com/media/dummy.jpg"))
+                )
             }
         }
     }

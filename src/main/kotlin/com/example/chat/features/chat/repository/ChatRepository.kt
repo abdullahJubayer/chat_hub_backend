@@ -11,16 +11,16 @@ class ChatRepository {
     suspend fun <T> dbQuery(block: suspend () -> T): T =
         newSuspendedTransaction(Dispatchers.IO) { block() }
 
-    suspend fun createChat(type: String, userIds: List<UUID>): UUID = dbQuery {
-        val chatId = Chats.insertAndGetId {
+    suspend fun upsertChat(chatId: String, type: String, userIds: List<UUID>) = dbQuery {
+        Chats.insertIgnore {
+            it[id] = chatId
             it[Chats.type] = type
-        }.value
+        }
 
-        ChatMembers.batchInsert(userIds) { userId ->
+        ChatMembers.batchInsert(userIds, shouldReturnGeneratedValues = false) { userId ->
             this[ChatMembers.chat] = chatId
             this[ChatMembers.user] = userId
         }
-        chatId
     }
 
     suspend fun getChatsForUser(userId: UUID): List<ChatDto> = dbQuery {
@@ -34,12 +34,12 @@ class ChatRepository {
             }
     }
 
-    suspend fun chatExists(chatId: UUID): Boolean = dbQuery {
+    suspend fun chatExists(chatId: String): Boolean = dbQuery {
         Chats.selectAll().where { Chats.id eq chatId }.empty().not()
     }
 
     suspend fun saveMessage(
-        chatId: UUID,
+        chatId: String,
         senderId: UUID,
         content: String,
         type: String
@@ -56,8 +56,8 @@ class ChatRepository {
         val row = Messages.selectAll().where { Messages.id eq messageId }.single()
         MessageDto(
             id = row[Messages.id].value.toString(),
-            chatId = row[Messages.chat].value.toString(),
-            senderId = row[Messages.sender].value.toString(),
+                    chatId = row[Messages.chat].value,
+                    senderId = row[Messages.sender].value.toString(),
             content = row[Messages.content],
             type = row[Messages.type],
             status = row[Messages.status],
@@ -71,7 +71,7 @@ class ChatRepository {
         }
     }
 
-    suspend fun getMessagesForChat(chatId: UUID): List<MessageDto> = dbQuery {
+    suspend fun getMessagesForChat(chatId: String): List<MessageDto> = dbQuery {
         Messages.selectAll().where { Messages.chat eq chatId }
             .orderBy(Messages.createdAt to SortOrder.ASC)
             .map {
@@ -87,7 +87,7 @@ class ChatRepository {
             }
     }
 
-    suspend fun getChatMembers(chatId: UUID): List<UUID> = dbQuery {
+    suspend fun getChatMembers(chatId: String): List<UUID> = dbQuery {
         ChatMembers.selectAll().where { ChatMembers.chat eq chatId }
             .map { it[ChatMembers.user].value }
     }

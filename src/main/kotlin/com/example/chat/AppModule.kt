@@ -2,8 +2,8 @@ package com.example.chat
 
 import com.example.chat.features.auth.controller.authRoutes
 import com.example.chat.features.auth.di.authModule
-import com.example.chat.features.auth.utils.ErrorResponse
 import com.example.chat.features.auth.exception.AuthException
+import com.example.chat.features.auth.utils.ApiResponse
 import com.example.chat.features.auth.repository.AuthRepository
 import com.example.chat.features.auth.security.AuthSettings
 import com.example.chat.features.auth.security.JwtService
@@ -23,6 +23,7 @@ import io.ktor.server.auth.Authentication
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.plugins.swagger.*
+import io.ktor.server.response.respond
 import io.ktor.server.response.respondText
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory
@@ -33,11 +34,8 @@ import io.ktor.server.routing.routing
 import org.jetbrains.exposed.sql.SchemaUtils
 import org.jetbrains.exposed.sql.transactions.transaction
 import org.koin.ktor.plugin.Koin
-import kotlinx.serialization.json.Json
 
 fun Application.module() {
-    val apiJson = Json { ignoreUnknownKeys = true }
-
     DatabaseFactory.init()
     RedisFactory.init()
 
@@ -69,25 +67,15 @@ fun Application.module() {
 
     install(StatusPages) {
         exception<AuthException> { call, cause ->
-            call.respondText(
-                text = apiJson.encodeToString(ErrorResponse.serializer(), ErrorResponse(message = cause.message)),
-                contentType = ContentType.Application.Json,
-                status = cause.statusCode
-            )
+            call.respond(cause.statusCode, ApiResponse.error(cause.message, cause.message))
         }
         exception<IllegalArgumentException> { call, cause ->
-            call.respondText(
-                text = apiJson.encodeToString(ErrorResponse.serializer(), ErrorResponse(message = cause.message ?: "Bad request")),
-                contentType = ContentType.Application.Json,
-                status = HttpStatusCode.BadRequest
-            )
+            val message = cause.message ?: "Bad request"
+            call.respond(HttpStatusCode.BadRequest, ApiResponse.error(message, message))
         }
         exception<Throwable> { call, cause ->
-            call.respondText(
-                text = apiJson.encodeToString(ErrorResponse.serializer(), ErrorResponse(message = "Internal server error")),
-                contentType = ContentType.Application.Json,
-                status = HttpStatusCode.InternalServerError
-            )
+            val message = cause.message ?: "Internal server error"
+            call.respond(HttpStatusCode.InternalServerError, ApiResponse.error("Internal server error", message))
         }
     }
 
@@ -107,7 +95,7 @@ fun Application.module() {
 
     routing {
         get("/") {
-            call.respondText("OK")
+            call.respond(HttpStatusCode.OK, ApiResponse.success("OK"))
         }
         get("/v1/api-docs") {
             try {
@@ -122,7 +110,7 @@ fun Application.module() {
                 val json = jsonMapper.writeValueAsString(tree)
 
                 call.respondText(json, ContentType.Application.Json)
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 // Fallback: serve raw YAML with YAML content type if conversion fails
                 val raw = javaClass.classLoader.getResource("documentation.yaml")?.readText()
                     ?: ""
@@ -135,10 +123,11 @@ fun Application.module() {
 
     val authRepository = org.koin.java.KoinJavaComponent.getKoin().get<AuthRepository>()
     val chatRepository = org.koin.java.KoinJavaComponent.getKoin().get<ChatRepository>()
+    val chatService = org.koin.java.KoinJavaComponent.getKoin().get<com.example.chat.features.chat.service.ChatService>()
     val webSocketHandler = org.koin.java.KoinJavaComponent.getKoin().get<WebSocketHandler>()
     val authService = org.koin.java.KoinJavaComponent.getKoin().get<com.example.chat.features.auth.service.AuthService>()
 
     authRoutes(authService)
-    chatRoutes(authRepository, chatRepository)
+    chatRoutes(authRepository, chatRepository, chatService)
     webSocketRoutes(webSocketHandler)
 }

@@ -2,11 +2,12 @@ package com.example.chat.features.chat.websocket
 
 import com.example.chat.common.models.MessageDto
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 
 @Serializable
 data class WebSocketEvent(
     val type: String,
-    val payload: String // Serialized payload based on type
+    val payload: JsonElement
 )
 
 // Client to Server Payloads

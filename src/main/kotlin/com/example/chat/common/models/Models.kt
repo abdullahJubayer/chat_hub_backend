@@ -1,7 +1,10 @@
 package com.example.chat.common.models
 
 import kotlinx.serialization.Serializable
+import org.jetbrains.exposed.dao.id.IdTable
+import org.jetbrains.exposed.dao.id.EntityID
 import org.jetbrains.exposed.dao.id.UUIDTable
+import org.jetbrains.exposed.sql.Column
 import org.jetbrains.exposed.sql.ReferenceOption
 import org.jetbrains.exposed.sql.javatime.datetime
 
@@ -15,8 +18,10 @@ object Users : UUIDTable("users") {
     val updatedAt = datetime("updated_at")
 }
 
-object Chats : UUIDTable("chats") {
+object Chats : IdTable<String>("chats") {
+    override val id: Column<EntityID<String>> = varchar("id", 255).entityId()
     val type = varchar("type", 50) // PRIVATE or GROUP
+    override val primaryKey = PrimaryKey(id)
 }
 
 object ChatMembers : UUIDTable("chat_members") {
