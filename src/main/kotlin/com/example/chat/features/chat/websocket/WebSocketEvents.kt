@@ -34,12 +34,6 @@ data class MessageSeenPayload(
     val chatId: String
 )
 
-// Server to Client Payloads
-@Serializable
-data class NewMessagePayload(
-    val message: MessageDto
-)
-
 @Serializable
 data class MessageStatusUpdatePayload(
     val messageId: String,

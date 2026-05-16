@@ -52,7 +52,7 @@ class ChatService(
 
                 val outEvent = WebSocketEvent(
                     type = "NEW_MESSAGE",
-                    payload = json.encodeToJsonElement(NewMessagePayload(savedMessage))
+                    payload = json.encodeToJsonElement(savedMessage)
                 )
 
                 publishToMembers(members, outEvent)
