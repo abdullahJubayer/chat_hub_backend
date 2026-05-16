@@ -4,10 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor API response handling; unify error and success response structures">
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor WebSocket message payload; simplify message structure and update documentation">
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/common/models/Models.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/common/models/Models.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/documentation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/documentation.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +142,7 @@
       <workItem from="1778781463724" duration="4811000" />
       <workItem from="1778827367866" duration="5340000" />
       <workItem from="1778838197886" duration="15371000" />
-      <workItem from="1778910371373" duration="11039000" />
+      <workItem from="1778910371373" duration="12626000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -184,7 +184,15 @@
       <option name="project" value="LOCAL" />
       <updated>1778910418453</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="refactor WebSocket message payload; simplify message structure and update documentation">
+      <option name="closed" value="true" />
+      <created>1778928870191</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1778928870191</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -196,7 +204,8 @@
     <MESSAGE value="add authentication routes and chat creation endpoint; implement user retrieval and validation" />
     <MESSAGE value="add chat existence check before saving messages; enhance message handling logic" />
     <MESSAGE value="refactor API response handling; unify error and success response structures" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor API response handling; unify error and success response structures" />
+    <MESSAGE value="refactor WebSocket message payload; simplify message structure and update documentation" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor WebSocket message payload; simplify message structure and update documentation" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

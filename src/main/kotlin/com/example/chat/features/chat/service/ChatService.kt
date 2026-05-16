@@ -22,7 +22,7 @@ class ChatService(
         }
 
         chatRepository.upsertChat(chatId, type, participantIds)
-        return ChatDto(id = chatId, type = type)
+        return ChatDto(id = chatId, type = type, title = null, lastMessage = null)
     }
 
     suspend fun handleClientMessage(userId: UUID, event: WebSocketEvent) {

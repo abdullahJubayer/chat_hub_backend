@@ -24,14 +24,51 @@ class ChatRepository {
     }
 
     suspend fun getChatsForUser(userId: UUID): List<ChatDto> = dbQuery {
-        (Chats innerJoin ChatMembers)
+        val userChats = (Chats innerJoin ChatMembers)
             .selectAll().where { ChatMembers.user eq userId }
             .map {
-                ChatDto(
-                    id = it[Chats.id].value.toString(),
-                    type = it[Chats.type]
+                it[Chats.id].value to it[Chats.type]
+            }
+
+        userChats.map { (chatId, chatType) ->
+            var title: String? = null
+            if (chatType == "PRIVATE") {
+                val otherUserId = ChatMembers
+                    .selectAll().where { (ChatMembers.chat eq chatId) and (ChatMembers.user neq userId) }
+                    .map { it[ChatMembers.user].value }
+                    .firstOrNull()
+                
+                if (otherUserId != null) {
+                    title = Users.selectAll().where { Users.id eq otherUserId }
+                        .map { it[Users.fullName] }
+                        .firstOrNull()
+                }
+            }
+
+            val lastMessageRow = Messages.selectAll().where { Messages.chat eq chatId }
+                .orderBy(Messages.createdAt to SortOrder.DESC)
+                .limit(1)
+                .singleOrNull()
+
+            val lastMessage = lastMessageRow?.let {
+                MessageDto(
+                    id = it[Messages.id].value.toString(),
+                    chatId = it[Messages.chat].value,
+                    senderId = it[Messages.sender].value.toString(),
+                    content = it[Messages.content],
+                    type = it[Messages.type],
+                    status = it[Messages.status],
+                    createdAt = it[Messages.createdAt].toString()
                 )
             }
+
+            ChatDto(
+                id = chatId,
+                type = chatType,
+                title = title,
+                lastMessage = lastMessage
+            )
+        }
     }
 
     suspend fun chatExists(chatId: String): Boolean = dbQuery {

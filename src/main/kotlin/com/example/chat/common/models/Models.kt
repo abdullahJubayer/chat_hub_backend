@@ -58,7 +58,12 @@ object MessageReads : org.jetbrains.exposed.sql.Table("message_reads") {
 }
 
 @Serializable
-data class ChatDto(val id: String, val type: String)
+data class ChatDto(
+    val id: String, 
+    val type: String,
+    val title: String?,
+    val lastMessage: MessageDto?
+)
 
 @Serializable
 data class MessageDto(
