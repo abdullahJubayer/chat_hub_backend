@@ -15,3 +15,9 @@ data class CreateChatResponse(
     val memberIds: List<String>
 )
 
+@Serializable
+data class UserPresenceResponse(
+    val userId: String,
+    val isOnline: Boolean
+)
+

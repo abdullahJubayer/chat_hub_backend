@@ -122,6 +122,22 @@ paths:
       responses:
         "200":
           description: "List of messages"
+  /presence/{userId}:
+    get:
+      tags: [ "Chat" ]
+      summary: "Check User Presence"
+      security:
+        - BearerAuth: [ ]
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "Presence status returned"
   /ws:
     get:
       tags: [ "Chat" ]

@@ -7,6 +7,7 @@ import com.example.chat.features.chat.repository.ChatRepository
 import com.example.chat.features.chat.service.ChatService
 import com.example.chat.features.chat.dto.CreateChatRequest
 import com.example.chat.features.chat.dto.CreateChatResponse
+import com.example.chat.features.chat.dto.UserPresenceResponse
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
@@ -80,6 +81,22 @@ fun Application.chatRoutes(
 
                 val messages = chatRepository.getMessagesForChat(chatId)
                 call.respond(HttpStatusCode.OK, ApiResponse.success("Messages loaded successfully.", messages))
+            }
+
+            get("/presence/{userId}") {
+                val targetUserId = call.parameters["userId"]
+                    ?.let { runCatching { UUID.fromString(it) }.getOrNull() }
+                    ?: return@get call.respond(
+                        HttpStatusCode.BadRequest,
+                        ApiResponse.failed("Bad request", "Valid userId is required")
+                    )
+
+                val response = UserPresenceResponse(
+                    userId = targetUserId.toString(),
+                    isOnline = chatService.isUserOnline(targetUserId)
+                )
+
+                call.respond(HttpStatusCode.OK, ApiResponse.success("Presence loaded successfully.", response))
             }
 
             post("/upload") {

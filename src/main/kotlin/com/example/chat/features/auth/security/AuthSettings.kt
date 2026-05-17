@@ -9,7 +9,7 @@ data class AuthSettings(
     val realm: String,
     val publicBaseUrl: String,
     val requireEmailVerification: Boolean,
-    val accessTokenExpiryMinutes: Long = 15,
+    val accessTokenExpiryMinutes: Long = 1,
     val refreshTokenExpiryDays: Long = 30,
     val passwordHashCost: Int = 12
 ) {

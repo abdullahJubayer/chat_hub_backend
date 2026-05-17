@@ -48,6 +48,12 @@ data class TypingUpdatePayload(
     val isTyping: Boolean
 )
 
+@Serializable
+data class PresenceUpdatePayload(
+    val userId: String,
+    val isOnline: Boolean
+)
+
 // Redis PubSub Event envelope
 @Serializable
 data class RedisPubSubEvent(

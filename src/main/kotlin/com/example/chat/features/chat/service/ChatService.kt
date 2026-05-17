@@ -131,12 +131,49 @@ class ChatService(
         redisPresenceService.publishEvent(json.encodeToString(pubSubEvent))
     }
 
-    fun notifyUserOnline(userId: UUID) {
+    suspend fun notifyUserOnline(userId: UUID) {
         redisPresenceService.setUserOnline(userId)
-        // In a real app, you'd notify their contacts. Here we just broadcast a general event or leave it in Redis.
+
+        val chatIds = chatRepository.getChatsForUser(userId).map { it.id }
+        if (chatIds.isEmpty()) return
+
+        val targetUserIds = chatIds
+            .flatMap { chatId -> chatRepository.getChatMembers(chatId) }
+            .filter { it != userId }
+            .map { it.toString() }
+            .distinct()
+
+        if (targetUserIds.isEmpty()) return
+
+        val event = WebSocketEvent(
+            type = "PRESENCE_UPDATE",
+            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), true))
+        )
+
+        publishToMembers(targetUserIds, event)
     }
 
-    fun notifyUserOffline(userId: UUID) {
+    suspend fun notifyUserOffline(userId: UUID) {
         redisPresenceService.setUserOffline(userId)
+
+        val chatIds = chatRepository.getChatsForUser(userId).map { it.id }
+        if (chatIds.isEmpty()) return
+
+        val targetUserIds = chatIds
+            .flatMap { chatId -> chatRepository.getChatMembers(chatId) }
+            .filter { it != userId }
+            .map { it.toString() }
+            .distinct()
+
+        if (targetUserIds.isEmpty()) return
+
+        val event = WebSocketEvent(
+            type = "PRESENCE_UPDATE",
+            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), false))
+        )
+
+        publishToMembers(targetUserIds, event)
     }
+
+    fun isUserOnline(userId: UUID): Boolean = redisPresenceService.isUserOnline(userId)
 }
