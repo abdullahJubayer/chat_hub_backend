@@ -1,6 +1,5 @@
 package com.example.chat.features.chat.websocket
 
-import com.example.chat.common.models.MessageDto
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
@@ -51,7 +50,8 @@ data class TypingUpdatePayload(
 @Serializable
 data class PresenceUpdatePayload(
     val userId: String,
-    val isOnline: Boolean
+    val isOnline: Boolean,
+    val lastSeenAt: String? = null
 )
 
 // Redis PubSub Event envelope

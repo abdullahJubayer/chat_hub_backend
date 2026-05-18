@@ -20,6 +20,7 @@ import io.ktor.serialization.kotlinx.json.*
 import io.ktor.http.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.Authentication
+import io.ktor.server.plugins.cors.routing.*
 import io.ktor.server.plugins.contentnegotiation.*
 import io.ktor.server.plugins.statuspages.*
 import io.ktor.server.plugins.swagger.*
@@ -63,6 +64,27 @@ fun Application.module() {
 
     install(ContentNegotiation) {
         json()
+    }
+
+    install(CORS) {
+        allowMethod(HttpMethod.Get)
+        allowMethod(HttpMethod.Post)
+        allowMethod(HttpMethod.Put)
+        allowMethod(HttpMethod.Patch)
+        allowMethod(HttpMethod.Delete)
+        allowMethod(HttpMethod.Options)
+        allowHeader(HttpHeaders.Authorization)
+        allowHeader(HttpHeaders.ContentType)
+        allowNonSimpleContentTypes = true
+        allowCredentials = true
+
+        allowHost("localhost:3000", schemes = listOf("http"))
+        allowHost("127.0.0.1:3000", schemes = listOf("http"))
+        allowHost("localhost:5173", schemes = listOf("http"))
+        allowHost("127.0.0.1:5173", schemes = listOf("http"))
+
+        allowHost("localhost:62033", schemes = listOf("http", "ws"))
+        allowHost("127.0.0.1:62033", schemes = listOf("http", "ws"))
     }
 
     install(StatusPages) {

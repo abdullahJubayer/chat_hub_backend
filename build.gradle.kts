@@ -23,6 +23,7 @@ dependencies {
     implementation(ktorLibs.server.callLogging)
     implementation(ktorLibs.server.config.yaml)
     implementation(ktorLibs.server.contentNegotiation)
+    implementation(ktorLibs.server.cors)
     implementation(ktorLibs.serialization.kotlinx.json)
     implementation(ktorLibs.server.websockets)
 

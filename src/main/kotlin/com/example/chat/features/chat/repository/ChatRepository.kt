@@ -32,8 +32,9 @@ class ChatRepository {
 
         userChats.map { (chatId, chatType) ->
             var title: String? = null
+            var otherUserId: UUID? = null
             if (chatType == "PRIVATE") {
-                val otherUserId = ChatMembers
+                otherUserId = ChatMembers
                     .selectAll().where { (ChatMembers.chat eq chatId) and (ChatMembers.user neq userId) }
                     .map { it[ChatMembers.user].value }
                     .firstOrNull()
@@ -66,6 +67,7 @@ class ChatRepository {
                 id = chatId,
                 type = chatType,
                 title = title,
+                otherUserId = otherUserId?.toString(),
                 lastMessage = lastMessage
             )
         }

@@ -22,7 +22,7 @@ class ChatService(
         }
 
         chatRepository.upsertChat(chatId, type, participantIds)
-        return ChatDto(id = chatId, type = type, title = null, lastMessage = null)
+        return ChatDto(id = chatId, type = type, title = null, otherUserId = null,lastMessage = null)
     }
 
     suspend fun handleClientMessage(userId: UUID, event: WebSocketEvent) {
@@ -147,7 +147,7 @@ class ChatService(
 
         val event = WebSocketEvent(
             type = "PRESENCE_UPDATE",
-            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), true))
+            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), true, null))
         )
 
         publishToMembers(targetUserIds, event)
@@ -155,6 +155,7 @@ class ChatService(
 
     suspend fun notifyUserOffline(userId: UUID) {
         redisPresenceService.setUserOffline(userId)
+        val lastSeenAt = redisPresenceService.getUserLastSeenAt(userId)
 
         val chatIds = chatRepository.getChatsForUser(userId).map { it.id }
         if (chatIds.isEmpty()) return
@@ -169,11 +170,13 @@ class ChatService(
 
         val event = WebSocketEvent(
             type = "PRESENCE_UPDATE",
-            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), false))
+            payload = json.encodeToJsonElement(PresenceUpdatePayload(userId.toString(), false, lastSeenAt))
         )
 
         publishToMembers(targetUserIds, event)
     }
 
     fun isUserOnline(userId: UUID): Boolean = redisPresenceService.isUserOnline(userId)
+
+    fun getUserLastSeenAt(userId: UUID): String? = redisPresenceService.getUserLastSeenAt(userId)
 }

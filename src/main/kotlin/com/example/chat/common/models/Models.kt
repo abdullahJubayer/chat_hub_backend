@@ -62,8 +62,9 @@ data class ChatDto(
     val id: String, 
     val type: String,
     val title: String?,
-    val lastMessage: MessageDto?
-)
+    val lastMessage: MessageDto?,
+    val otherUserId: String?,
+    )
 
 @Serializable
 data class MessageDto(

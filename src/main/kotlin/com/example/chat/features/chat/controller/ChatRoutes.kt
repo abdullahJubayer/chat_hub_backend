@@ -91,9 +91,11 @@ fun Application.chatRoutes(
                         ApiResponse.failed("Bad request", "Valid userId is required")
                     )
 
+                val isOnline = chatService.isUserOnline(targetUserId)
                 val response = UserPresenceResponse(
                     userId = targetUserId.toString(),
-                    isOnline = chatService.isUserOnline(targetUserId)
+                    isOnline = isOnline,
+                    lastSeenAt = if (isOnline) null else chatService.getUserLastSeenAt(targetUserId)
                 )
 
                 call.respond(HttpStatusCode.OK, ApiResponse.success("Presence loaded successfully.", response))
