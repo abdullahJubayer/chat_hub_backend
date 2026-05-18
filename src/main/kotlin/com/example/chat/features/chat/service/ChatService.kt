@@ -22,7 +22,7 @@ class ChatService(
         }
 
         chatRepository.upsertChat(chatId, type, participantIds)
-        return ChatDto(id = chatId, type = type, title = null, otherUserId = null,lastMessage = null)
+        return ChatDto(id = chatId, type = type, title = null, otherUserId = null, lastMessage = null)
     }
 
     suspend fun handleClientMessage(userId: UUID, event: WebSocketEvent) {
@@ -62,14 +62,7 @@ class ChatService(
                 val payload = json.decodeFromJsonElement<TypingStartPayload>(event.payload)
                 val chatId = payload.chatId
 
-                if (chatId.contains("_")) {
-                    try {
-                        val userIds = chatId.split("_").map { UUID.fromString(it) }
-                        chatRepository.upsertChat(chatId, "PRIVATE", userIds)
-                    } catch (_: Exception) {
-                        return
-                    }
-                }
+                if (!chatId.contains("_")) return
 
                 val members = chatRepository.getChatMembers(chatId).map { it.toString() }
 
@@ -85,14 +78,7 @@ class ChatService(
                 val payload = json.decodeFromJsonElement<TypingStopPayload>(event.payload)
                 val chatId = payload.chatId
 
-                if (chatId.contains("_")) {
-                    try {
-                        val userIds = chatId.split("_").map { UUID.fromString(it) }
-                        chatRepository.upsertChat(chatId, "PRIVATE", userIds)
-                    } catch (_: Exception) {
-                        return
-                    }
-                }
+                if (!chatId.contains("_")) return
 
                 val members = chatRepository.getChatMembers(chatId).map { it.toString() }
 
@@ -106,18 +92,24 @@ class ChatService(
 
             "MESSAGE_SEEN" -> {
                 val payload = json.decodeFromJsonElement<MessageSeenPayload>(event.payload)
-                val messageId = UUID.fromString(payload.messageId)
                 val chatId = payload.chatId
+                val validIds = payload.messageIds.mapNotNull { mid ->
+                    try {
+                        val messageId = UUID.fromString(mid)
+                        chatRepository.markMessageSeen(messageId, userId)
+                        mid
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
 
-                // Store per-user read receipt (works for 1:1 and group)
-                chatRepository.markMessageSeen(messageId, userId)
-
+                if (validIds.isEmpty()) return
                 val members = chatRepository.getChatMembers(chatId).map { it.toString() }
 
                 val outEvent = WebSocketEvent(
                     type = "MESSAGE_STATUS_UPDATE",
                     payload = json.encodeToJsonElement(
-                        MessageStatusUpdatePayload(payload.messageId, userId.toString(), "SEEN")
+                        MessageStatusBatchUpdatePayload(validIds, userId.toString(), "SEEN")
                     )
                 )
 

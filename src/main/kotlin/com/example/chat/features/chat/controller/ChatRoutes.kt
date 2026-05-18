@@ -73,13 +73,21 @@ fun Application.chatRoutes(
             }
 
             get("/messages/{chatId}") {
+                val principal = call.principal<JWTPrincipal>()
+                    ?: throw UnauthorizedException("Missing JWT principal")
+
                 val chatId = call.parameters["chatId"]
                     ?: return@get call.respond(
                         HttpStatusCode.BadRequest,
                         ApiResponse.failed("Bad request", "chatId is required")
                     )
 
-                val messages = chatRepository.getMessagesForChat(chatId)
+                val userId = UUID.fromString(
+                    principal.payload.getClaim("userId").asString()
+                        ?: throw UnauthorizedException("Missing userId claim")
+                )
+
+                val messages = chatRepository.getMessagesForChat(chatId, userId)
                 call.respond(HttpStatusCode.OK, ApiResponse.success("Messages loaded successfully.", messages))
             }
 
@@ -106,7 +114,10 @@ fun Application.chatRoutes(
                 // Would handle multipart form data and return a URL
                 call.respond(
                     HttpStatusCode.OK,
-                    ApiResponse.success("Upload completed successfully.", mapOf("url" to "https://example.com/media/dummy.jpg"))
+                    ApiResponse.success(
+                        "Upload completed successfully.",
+                        mapOf("url" to "https://example.com/media/dummy.jpg")
+                    )
                 )
             }
         }

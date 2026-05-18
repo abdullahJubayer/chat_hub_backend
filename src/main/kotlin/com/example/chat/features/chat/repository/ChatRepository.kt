@@ -38,7 +38,7 @@ class ChatRepository {
                     .selectAll().where { (ChatMembers.chat eq chatId) and (ChatMembers.user neq userId) }
                     .map { it[ChatMembers.user].value }
                     .firstOrNull()
-                
+
                 if (otherUserId != null) {
                     title = Users.selectAll().where { Users.id eq otherUserId }
                         .map { it[Users.fullName] }
@@ -95,8 +95,8 @@ class ChatRepository {
         val row = Messages.selectAll().where { Messages.id eq messageId }.single()
         MessageDto(
             id = row[Messages.id].value.toString(),
-                    chatId = row[Messages.chat].value,
-                    senderId = row[Messages.sender].value.toString(),
+            chatId = row[Messages.chat].value,
+            senderId = row[Messages.sender].value.toString(),
             content = row[Messages.content],
             type = row[Messages.type],
             status = row[Messages.status],
@@ -110,18 +110,29 @@ class ChatRepository {
         }
     }
 
-    suspend fun getMessagesForChat(chatId: String): List<MessageDto> = dbQuery {
-        Messages.selectAll().where { Messages.chat eq chatId }
+    suspend fun getMessagesForChat(
+        chatId: String,
+        currentUserId: UUID
+    ): List<MessageDto> = dbQuery {
+        Messages.selectAll()
+            .where { Messages.chat eq chatId }
             .orderBy(Messages.createdAt to SortOrder.ASC)
-            .map {
+            .map { messageRow ->
+                val messageId = messageRow[Messages.id].value
+                val seenUsers = MessageReads
+                    .selectAll()
+                    .where { MessageReads.message eq messageId }
+                    .map { it[MessageReads.user].value }
+
                 MessageDto(
-                    id = it[Messages.id].value.toString(),
-                    chatId = it[Messages.chat].value.toString(),
-                    senderId = it[Messages.sender].value.toString(),
-                    content = it[Messages.content],
-                    type = it[Messages.type],
-                    status = it[Messages.status],
-                    createdAt = it[Messages.createdAt].toString()
+                    id = messageId.toString(),
+                    chatId = messageRow[Messages.chat].value,
+                    senderId = messageRow[Messages.sender].value.toString(),
+                    content = messageRow[Messages.content],
+                    type = messageRow[Messages.type],
+                    status = messageRow[Messages.status],
+                    createdAt = messageRow[Messages.createdAt].toString(),
+                    seen = seenUsers.contains(currentUserId),
                 )
             }
     }

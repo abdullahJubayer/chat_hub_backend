@@ -27,7 +27,7 @@ object Chats : IdTable<String>("chats") {
 object ChatMembers : UUIDTable("chat_members") {
     val chat = reference("chat_id", Chats, onDelete = ReferenceOption.CASCADE)
     val user = reference("user_id", Users, onDelete = ReferenceOption.CASCADE)
-    
+
     init {
         uniqueIndex(chat, user)
     }
@@ -59,12 +59,12 @@ object MessageReads : org.jetbrains.exposed.sql.Table("message_reads") {
 
 @Serializable
 data class ChatDto(
-    val id: String, 
+    val id: String,
     val type: String,
     val title: String?,
     val lastMessage: MessageDto?,
     val otherUserId: String?,
-    )
+)
 
 @Serializable
 data class MessageDto(
@@ -74,5 +74,6 @@ data class MessageDto(
     val content: String,
     val type: String,
     val status: String,
-    val createdAt: String
+    val createdAt: String,
+    val seen: Boolean = false
 )

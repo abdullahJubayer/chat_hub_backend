@@ -29,13 +29,20 @@ data class TypingStopPayload(
 
 @Serializable
 data class MessageSeenPayload(
-    val messageId: String,
+    val messageIds: List<String>,
     val chatId: String
 )
 
 @Serializable
 data class MessageStatusUpdatePayload(
     val messageId: String,
+    val userId: String,
+    val status: String
+)
+
+@Serializable
+data class MessageStatusBatchUpdatePayload(
+    val messageIds: List<String>,
     val userId: String,
     val status: String
 )
