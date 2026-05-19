@@ -42,8 +42,9 @@ data class MessageStatusUpdatePayload(
 
 @Serializable
 data class MessageStatusBatchUpdatePayload(
-    val messageIds: List<String>,
+    val chatId: String,
     val userId: String,
+    val messageIds: List<String>,
     val status: String
 )
 

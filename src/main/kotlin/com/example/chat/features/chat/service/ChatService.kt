@@ -109,7 +109,7 @@ class ChatService(
                 val outEvent = WebSocketEvent(
                     type = "MESSAGE_STATUS_UPDATE",
                     payload = json.encodeToJsonElement(
-                        MessageStatusBatchUpdatePayload(validIds, userId.toString(), "SEEN")
+                        MessageStatusBatchUpdatePayload(chatId, userId.toString(),validIds, "SEEN")
                     )
                 )
 

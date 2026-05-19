@@ -4,12 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status">
-      <change afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment">
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +22,7 @@
     </persistenceIdMap>
   </component>
   <component name="CopilotUserSelectedChatMode">
-    <option name="chatModeId" value="Agent" />
+    <option name="chatModeId" value="Ask" />
   </component>
   <component name="ExternalProjectsData">
     <projectState path="$PROJECT_DIR$">
@@ -153,7 +153,8 @@
       <workItem from="1779041161001" duration="4784000" />
       <workItem from="1779081374262" duration="9691000" />
       <workItem from="1779107678272" duration="6014000" />
-      <workItem from="1779185545311" duration="851000" />
+      <workItem from="1779185545311" duration="4246000" />
+      <workItem from="1779203402015" duration="7027000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -243,7 +244,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779185634454</updated>
     </task>
-    <option name="localTasksCounter" value="12" />
+    <task id="LOCAL-00012" summary="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment">
+      <option name="closed" value="true" />
+      <created>1779189872234</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1779189872234</updated>
+    </task>
+    <option name="localTasksCounter" value="13" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -261,7 +270,8 @@
     <MESSAGE value="add user presence feature; implement CORS support and enhance user online status tracking" />
     <MESSAGE value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
     <MESSAGE value="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status" />
+    <MESSAGE value="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment" />
+    <option name="LAST_COMMIT_MESSAGE" value="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -331,18 +341,8 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
-          <line>31</line>
-          <option name="timeStamp" value="26" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
           <line>28</line>
           <option name="timeStamp" value="30" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
-          <line>30</line>
-          <option name="timeStamp" value="36" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
@@ -401,14 +401,9 @@
           <option name="timeStamp" value="51" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt</url>
-          <line>120</line>
-          <option name="timeStamp" value="52" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="kotlin-line">
-          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt</url>
-          <line>127</line>
-          <option name="timeStamp" value="53" />
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
+          <line>77</line>
+          <option name="timeStamp" value="54" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
