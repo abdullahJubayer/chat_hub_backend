@@ -4,10 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling">
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" afterDir="false" />
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status">
+      <change afterPath="$PROJECT_DIR$/.dockerignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Dockerfile" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -151,6 +153,7 @@
       <workItem from="1779041161001" duration="4784000" />
       <workItem from="1779081374262" duration="9691000" />
       <workItem from="1779107678272" duration="6014000" />
+      <workItem from="1779185545311" duration="851000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -232,7 +235,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779108012420</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status">
+      <option name="closed" value="true" />
+      <created>1779185634454</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1779185634454</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -249,7 +260,8 @@
     <MESSAGE value="add user presence endpoint; implement online status check and update WebSocket notifications" />
     <MESSAGE value="add user presence feature; implement CORS support and enhance user online status tracking" />
     <MESSAGE value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
-    <option name="LAST_COMMIT_MESSAGE" value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
+    <MESSAGE value="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

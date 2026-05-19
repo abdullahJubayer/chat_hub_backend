@@ -188,4 +188,67 @@ auth:
 
 ---
 
+## Docker deployment
+
+Run the backend with PostgreSQL and Redis using Docker Compose.
+
+### Prerequisites
+
+* Docker Desktop or Docker Engine with Compose
+* A `.env` file copied from `.env.example`
+* A strong `JWT_SECRET`
+
+### Build the backend image only
+
+```bash
+docker build -t chat-backend .
+```
+
+### Run only the backend container
+
+```bash
+docker run --rm -p 8080:8080 --env-file .env chat-backend
+```
+
+> If you run only the backend container, PostgreSQL and Redis must already be reachable.
+
+### Build and run the full stack
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+### Run the full stack in detached mode
+
+```bash
+docker compose up -d --build
+```
+
+### Stop the stack
+
+```bash
+docker compose down
+```
+
+### Stop the stack and remove volumes
+
+```bash
+docker compose down -v
+```
+
+### Service URLs
+
+* API: `http://localhost:8080/`
+* Swagger UI: `http://localhost:8080/swagger`
+* OpenAPI docs: `http://localhost:8080/v1/api-docs`
+* WebSocket: `ws://localhost:8080/ws`
+
+### Notes
+
+* The Compose file uses the service names `postgres` and `redis` inside the container network.
+* `docker compose down -v` removes the database and Redis volumes.
+
+---
+
 Explain decisions briefly and generate clean, well-structured Kotlin code.

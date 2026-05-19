@@ -1,0 +1,19 @@
+# Build outputs
+build/
+.gradle/
+
+# IDE / OS files
+.idea/
+*.iml
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Local secrets / env files
+.env
+
+# Documentation artifacts not needed in image build
+README.md
+
