@@ -112,17 +112,18 @@ class ChatRepository {
 
     suspend fun getMessagesForChat(
         chatId: String,
-        currentUserId: UUID
     ): List<MessageDto> = dbQuery {
         Messages.selectAll()
             .where { Messages.chat eq chatId }
             .orderBy(Messages.createdAt to SortOrder.ASC)
             .map { messageRow ->
                 val messageId = messageRow[Messages.id].value
-                val seenUsers = MessageReads
+                val isSeen = MessageReads
                     .selectAll()
-                    .where { MessageReads.message eq messageId }
-                    .map { it[MessageReads.user].value }
+                    .where {
+                        (MessageReads.message eq messageId)
+                    }
+                    .count() > 0
 
                 MessageDto(
                     id = messageId.toString(),
@@ -132,7 +133,7 @@ class ChatRepository {
                     type = messageRow[Messages.type],
                     status = messageRow[Messages.status],
                     createdAt = messageRow[Messages.createdAt].toString(),
-                    seen = seenUsers.contains(currentUserId),
+                    seen = isSeen
                 )
             }
     }

@@ -67,24 +67,20 @@ fun Application.module() {
     }
 
     install(CORS) {
+        anyHost()
+
         allowMethod(HttpMethod.Get)
         allowMethod(HttpMethod.Post)
         allowMethod(HttpMethod.Put)
         allowMethod(HttpMethod.Patch)
         allowMethod(HttpMethod.Delete)
         allowMethod(HttpMethod.Options)
+
         allowHeader(HttpHeaders.Authorization)
         allowHeader(HttpHeaders.ContentType)
+
         allowNonSimpleContentTypes = true
         allowCredentials = true
-
-        allowHost("localhost:3000", schemes = listOf("http"))
-        allowHost("127.0.0.1:3000", schemes = listOf("http"))
-        allowHost("localhost:5173", schemes = listOf("http"))
-        allowHost("127.0.0.1:5173", schemes = listOf("http"))
-
-        allowHost("localhost:62033", schemes = listOf("http", "ws"))
-        allowHost("127.0.0.1:62033", schemes = listOf("http", "ws"))
     }
 
     install(StatusPages) {

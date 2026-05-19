@@ -4,13 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add user presence feature; implement CORS support and enhance user online status tracking">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/common/models/Models.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/common/models/Models.kt" afterDir="false" />
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling">
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/AppModule.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/controller/ChatRoutes.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -153,7 +150,7 @@
       <workItem from="1778910371373" duration="29741000" />
       <workItem from="1779041161001" duration="4784000" />
       <workItem from="1779081374262" duration="9691000" />
-      <workItem from="1779107678272" duration="323000" />
+      <workItem from="1779107678272" duration="6014000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -227,7 +224,15 @@
       <option name="project" value="LOCAL" />
       <updated>1779085562013</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling">
+      <option name="closed" value="true" />
+      <created>1779108012420</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1779108012420</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -243,7 +248,8 @@
     <MESSAGE value="refactor chat data retrieval; enhance ChatDto structure with title and last message details" />
     <MESSAGE value="add user presence endpoint; implement online status check and update WebSocket notifications" />
     <MESSAGE value="add user presence feature; implement CORS support and enhance user online status tracking" />
-    <option name="LAST_COMMIT_MESSAGE" value="add user presence feature; implement CORS support and enhance user online status tracking" />
+    <MESSAGE value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
+    <option name="LAST_COMMIT_MESSAGE" value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -353,6 +359,44 @@
           <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
           <line>73</line>
           <option name="timeStamp" value="46" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketHandler.kt</url>
+          <line>79</line>
+          <option name="timeStamp" value="47" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
+          <line>93</line>
+          <option name="timeStamp" value="48" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
+          <line>94</line>
+          <option name="timeStamp" value="49" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
+          <line>105</line>
+          <properties>
+            <option name="lambda-ordinal" value="-1" />
+          </properties>
+          <option name="timeStamp" value="50" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt</url>
+          <line>108</line>
+          <option name="timeStamp" value="51" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt</url>
+          <line>120</line>
+          <option name="timeStamp" value="52" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="kotlin-line">
+          <url>file://$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/repository/ChatRepository.kt</url>
+          <line>127</line>
+          <option name="timeStamp" value="53" />
         </line-breakpoint>
       </breakpoints>
     </breakpoint-manager>
