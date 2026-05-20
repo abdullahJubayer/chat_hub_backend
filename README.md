@@ -1,5 +1,3 @@
-You are a senior backend architect. Design and implement a scalable real-time chat backend using Kotlin.
-
 ## Tech Stack:
 
 * Kotlin
@@ -11,8 +9,6 @@ You are a senior backend architect. Design and implement a scalable real-time ch
 
 ---
 
-## Requirements:
-
 ### Core Features:
 
 1. 1-to-1 chat
@@ -23,16 +19,6 @@ You are a senior backend architect. Design and implement a scalable real-time ch
 6. Typing indicators
 7. Read receipts (SENT, DELIVERED, SEEN)
 8. Media messaging (image/file via URL, not binary over socket)
-
----
-
-## Architecture Requirements:
-
-* Use clean architecture (controllers, services, repositories)
-* Separate WebSocket handling from business logic
-* Use coroutines properly (non-blocking)
-* Design for horizontal scalability
-* Stateless server design (no in-memory dependency)
 
 ---
 
@@ -115,35 +101,6 @@ messages:
 
 ---
 
-## Deliverables:
-
-1. Project structure (folders & modules)
-2. Ktor setup code
-3. WebSocket handler implementation
-4. Sample message flow implementation
-5. Database schema + ORM models
-6. Redis integration
-7. Example JSON payloads
-8. Basic error handling strategy
-
----
-
-## Constraints:
-
-* Avoid blocking calls
-* Use coroutines everywhere
-* Code should be production-ready, clean, and modular
-
----
-
-## Bonus (if possible):
-
-* Add rate limiting
-* Add message retry mechanism
-* Add basic logging
-
----
-
 ## Authentication Module
 
 The backend now includes a production-ready authentication module with:
@@ -170,7 +127,7 @@ Optional configuration can be placed in `src/main/resources/application.yaml`:
 
 ```yaml
 auth:
-  public-base-url: "http://localhost:8080"
+  public-base-url: "http://192.168.143.6:8080"
   require-email-verification: true
   jwt:
 	issuer: "chat-backend"
@@ -239,10 +196,10 @@ docker compose down -v
 
 ### Service URLs
 
-* API: `http://localhost:8080/`
-* Swagger UI: `http://localhost:8080/swagger`
-* OpenAPI docs: `http://localhost:8080/v1/api-docs`
-* WebSocket: `ws://localhost:8080/ws`
+* API: `http://192.168.143.6:8080/`
+* Swagger UI: `http://192.168.143.6:8080/swagger`
+* OpenAPI docs: `http://192.168.143.6:8080/v1/api-docs`
+* WebSocket: `ws://192.168.143.6:8080/ws`
 
 ### Notes
 

@@ -4,12 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment">
+    <list default="true" id="932a911a-3dec-468c-a9cb-6e5ba230fee5" name="Changes" comment="update environment configuration; enhance .env file with production guidelines and add JWT settings">
       <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/.env.example" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/resources/main/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/build/resources/main/application.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/service/ChatService.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/chat/websocket/WebSocketEvents.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/security/AuthSettings.kt" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/kotlin/com/example/chat/features/auth/security/AuthSettings.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/documentation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/documentation.yaml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -64,7 +68,7 @@
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
     &quot;Gradle.Download Sources.executor&quot;: &quot;Run&quot;,
-    &quot;Gradle.dev.executor&quot;: &quot;Debug&quot;,
+    &quot;Gradle.dev.executor&quot;: &quot;Run&quot;,
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
@@ -154,7 +158,11 @@
       <workItem from="1779081374262" duration="9691000" />
       <workItem from="1779107678272" duration="6014000" />
       <workItem from="1779185545311" duration="4246000" />
-      <workItem from="1779203402015" duration="7027000" />
+      <workItem from="1779203402015" duration="7178000" />
+      <workItem from="1779214881921" duration="1014000" />
+      <workItem from="1779251209154" duration="836000" />
+      <workItem from="1779262473959" duration="75000" />
+      <workItem from="1779268745429" duration="5799000" />
     </task>
     <task id="LOCAL-00001" summary="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module">
       <option name="closed" value="true" />
@@ -252,11 +260,30 @@
       <option name="project" value="LOCAL" />
       <updated>1779189872234</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="update environment configuration; enhance .env file with production guidelines and add JWT settings">
+      <option name="closed" value="true" />
+      <created>1779211746655</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1779211746655</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="initialize chat backend with Ktor, PostgreSQL, Redis, and authentication module" />
@@ -271,7 +298,8 @@
     <MESSAGE value="refactor message retrieval; enhance getMessagesForChat to include seen status and improve error handling" />
     <MESSAGE value="refactor CORS configuration; simplify allowed hosts and enhance message retrieval to include seen status" />
     <MESSAGE value="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment" />
-    <option name="LAST_COMMIT_MESSAGE" value="add Docker support; include Dockerfile, docker-compose.yml, and .dockerignore for containerized deployment" />
+    <MESSAGE value="update environment configuration; enhance .env file with production guidelines and add JWT settings" />
+    <option name="LAST_COMMIT_MESSAGE" value="update environment configuration; enhance .env file with production guidelines and add JWT settings" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>

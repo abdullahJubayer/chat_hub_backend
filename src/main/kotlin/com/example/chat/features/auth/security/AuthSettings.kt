@@ -32,7 +32,7 @@ data class AuthSettings(
                 issuer = read("auth.jwt.issuer", "JWT_ISSUER", "chat-backend"),
                 audience = read("auth.jwt.audience", "JWT_AUDIENCE", "chat-frontend"),
                 realm = read("auth.jwt.realm", "JWT_REALM", "Chat API"),
-                publicBaseUrl = read("auth.public-base-url", "PUBLIC_BASE_URL", "http://localhost:8080"),
+                publicBaseUrl = read("auth.public-base-url", "PUBLIC_BASE_URL", "http://192.168.143.6:8080"),
                 requireEmailVerification = readBoolean("auth.require-email-verification", "AUTH_REQUIRE_EMAIL_VERIFICATION", false)
             )
         }
