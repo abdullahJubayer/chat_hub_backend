@@ -9,6 +9,9 @@ services:
       POSTGRES_PASSWORD: postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      chatnet:
+        ipv4_address: 172.28.0.2
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d chatdb"]
       interval: 5s
@@ -21,6 +24,9 @@ services:
     restart: unless-stopped
     volumes:
       - redis_data:/data
+    networks:
+      chatnet:
+        ipv4_address: 172.28.0.3
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -43,12 +49,15 @@ services:
       JWT_ISSUER: ${JWT_ISSUER:-chat-backend}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-chat-frontend}
       JWT_REALM: ${JWT_REALM:-Chat API}
-      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://192.168.143.6:8080}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://10.0.2.2:8080}
       AUTH_REQUIRE_EMAIL_VERIFICATION: ${AUTH_REQUIRE_EMAIL_VERIFICATION:-false}
       # Ensure Ktor binds to all interfaces so the service is reachable via host IP
       JAVA_OPTS: -Dio.ktor.deployment.host=0.0.0.0 -Dio.ktor.deployment.port=8080
     ports:
-      - "8080:8080"
+      - "0.0.0.0:8080:8080"
+    networks:
+      chatnet:
+        ipv4_address: 172.28.0.4
     depends_on:
       postgres:
         condition: service_healthy
@@ -58,3 +67,10 @@ services:
 volumes:
   postgres_data:
   redis_data:
+
+networks:
+  chatnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16

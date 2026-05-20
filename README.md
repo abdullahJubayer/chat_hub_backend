@@ -1,211 +1,69 @@
-## Tech Stack:
+# Chat Backend (Kotlin + Ktor)
 
-* Kotlin
-* Ktor (server framework)
-* WebSocket (real-time communication)
-* PostgreSQL (persistent storage)
-* Redis (presence + pub/sub)
-* Exposed or JPA for ORM
+A real-time chat backend built with Kotlin, Ktor, WebSocket, PostgreSQL, and Redis.
 
----
+## Tech Stack
 
-### Core Features:
+- Kotlin
+- Ktor (Server Framework)
+- WebSocket (Real-time communication)
+- PostgreSQL (Database)
+- Redis (Caching + Pub/Sub)
+- Docker & Docker Compose
 
-1. 1-to-1 chat
-2. Group chat
-3. Real-time messaging using WebSocket
-4. Message persistence (PostgreSQL)
-5. Online/offline presence tracking (Redis)
-6. Typing indicators
-7. Read receipts (SENT, DELIVERED, SEEN)
-8. Media messaging (image/file via URL, not binary over socket)
+## Prerequisites
 
----
+- Docker Desktop installed and running
+- Docker Compose v2+
 
-## WebSocket Design:
+## Quick Start
 
-Define events:
-
-Client → Server:
-
-* SEND_MESSAGE
-* TYPING_START
-* TYPING_STOP
-* MESSAGE_SEEN
-
-Server → Client:
-
-* NEW_MESSAGE
-* MESSAGE_STATUS_UPDATE
-* USER_ONLINE
-* USER_OFFLINE
-* TYPING_UPDATE
-
-Use JSON format for all messages.
-
----
-
-## Database Design:
-
-Tables:
-
-users:
-
-* id (UUID)
-* name
-
-chats:
-
-* id
-* type (PRIVATE/GROUP)
-
-chat_members:
-
-* chat_id
-* user_id
-
-messages:
-
-* id
-* chat_id
-* sender_id
-* content
-* type (TEXT, IMAGE, FILE)
-* status
-* created_at
-
----
-
-## Redis Usage:
-
-* Store online users (userId → online/offline)
-* Use Pub/Sub for scaling WebSocket across instances
-
----
-
-## API Requirements (REST):
-
-* POST /auth/login
-* GET /chats
-* GET /messages/{chatId}
-* POST /upload (return media URL)
-
----
-
-## WebSocket Requirements:
-
-* Authenticate via JWT
-* Maintain user sessions
-* Handle reconnect logic
-* Implement heartbeat/ping system
-
----
-
-## Authentication Module
-
-The backend now includes a production-ready authentication module with:
-
-* `/auth/register`
-* `/auth/login`
-* `/auth/refresh`
-* `/auth/logout`
-* `/auth/forgot-password`
-* `/auth/reset-password`
-* `/auth/change-password`
-* `/auth/verify-email`
-* `/auth/me`
-
-### Configuration
-
-Set the following environment variable for JWT signing in production:
+### Deploy with Docker Compose
 
 ```bash
-export JWT_SECRET="your-strong-secret"
+cd /Users/abdullah/Project/Personal/Web/Spring/Chat/chat-backend
+
+# Stop any existing containers
+docker-compose down
+
+# Build and start all services
+docker-compose up --build
 ```
 
-Optional configuration can be placed in `src/main/resources/application.yaml`:
+The backend will start on port `8080` with a static internal IP (`172.28.0.4`).
 
-```yaml
-auth:
-  public-base-url: "http://192.168.143.6:8080"
-  require-email-verification: true
-  jwt:
-	issuer: "chat-backend"
-	audience: "chat-frontend"
-	realm: "Chat API"
-```
+## Accessing the Backend
 
-### Auth flow notes
+**From your Mac:**
+- http://localhost:8080
 
-* Passwords are hashed with BCrypt.
-* Access tokens expire in 15 minutes.
-* Refresh tokens are stored in Redis and rotated on every refresh.
-* Password reset and email verification tokens are one-time Redis tokens with TTL.
-* Access token validation checks the DB-backed `tokenVersion` to invalidate stale tokens after password changes.
+**From Android Emulator:**
+- http://10.0.2.2:8080
 
----
+**From iOS Simulator:**
+- http://10.0.2.2:8080
 
-## Docker deployment
+**From other machines on your network:**
+- http://{your-mac-ip}:8080
 
-Run the backend with PostgreSQL and Redis using Docker Compose.
+## Services
 
-### Prerequisites
+- **App**: Backend API on port 8080
+- **PostgreSQL**: Database on port 5432
+- **Redis**: Cache/Pub-Sub on port 6379
 
-* Docker Desktop or Docker Engine with Compose
-* A `.env` file copied from `.env.example`
-* A strong `JWT_SECRET`
+## Environment Variables
 
-### Build the backend image only
+Override defaults by setting before deployment:
 
 ```bash
-docker build -t chat-backend .
+export PUBLIC_BASE_URL=http://your-ip:8080
+export JWT_SECRET=your-secret
+docker-compose up --build
 ```
 
-### Run only the backend container
+## Build Locally (without Docker)
 
 ```bash
-docker run --rm -p 8080:8080 --env-file .env chat-backend
+./gradlew clean build
 ```
-
-> If you run only the backend container, PostgreSQL and Redis must already be reachable.
-
-### Build and run the full stack
-
-```bash
-cp .env.example .env
-docker compose up --build
-```
-
-### Run the full stack in detached mode
-
-```bash
-docker compose up -d --build
-```
-
-### Stop the stack
-
-```bash
-docker compose down
-```
-
-### Stop the stack and remove volumes
-
-```bash
-docker compose down -v
-```
-
-### Service URLs
-
-* API: `http://192.168.143.6:8080/`
-* Swagger UI: `http://192.168.143.6:8080/swagger`
-* OpenAPI docs: `http://192.168.143.6:8080/v1/api-docs`
-* WebSocket: `ws://192.168.143.6:8080/ws`
-
-### Notes
-
-* The Compose file uses the service names `postgres` and `redis` inside the container network.
-* `docker compose down -v` removes the database and Redis volumes.
-
----
-
-Explain decisions briefly and generate clean, well-structured Kotlin code.
